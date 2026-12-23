@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF7EE"/>
+      <stop offset="100%" stop-color="#EBDDBB"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="42%" r="35%">
+      <stop offset="0%" stop-color="#FFE08A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C59B38" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#lampGlow)"/>
+  <!-- Kasavu frame -->
+  <rect x="22" y="22" width="756" height="556" fill="none" stroke="#183A28" stroke-width="6" rx="16"/>
+  <rect x="34" y="34" width="732" height="532" fill="none" stroke="#C59B38" stroke-width="3" rx="12"/>
+  <!-- Stylized Kerala coconut palms -->
+  <path d="M90,540 Q120,360 155,220" stroke="#4C7354" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M155,220 Q95,180 45,225 M155,220 Q120,145 85,120 M155,220 Q205,155 255,190 M155,220 Q220,220 260,260" stroke="#183A28" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M710,540 Q680,360 645,220" stroke="#4C7354" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M645,220 Q705,180 755,225 M645,220 Q680,145 715,120 M645,220 Q595,155 545,190 M645,220 Q580,220 540,260" stroke="#183A28" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- Central Brass Nilavilakku -->
+  <ellipse cx="400" cy="500" rx="115" ry="18" fill="#A87F24"/>
+  <ellipse cx="400" cy="493" rx="95" ry="14" fill="#D9B45A"/>
+  <rect x="387" y="275" width="26" height="215" rx="8" fill="#C59B38" stroke="#8C6715" stroke-width="2"/>
+  <ellipse cx="400" cy="300" rx="85" ry="20" fill="#D9B45A" stroke="#8C6715" stroke-width="2.5"/>
+  <ellipse cx="400" cy="292" rx="70" ry="13" fill="#B58927"/>
+  <!-- Kalasham finial -->
+  <path d="M385,292 Q400,205 400,175 Q400,205 415,292 Z" fill="#D9B45A" stroke="#8C6715" stroke-width="2"/>
+  <!-- Flames -->
+  <path d="M335,282 Q325,255 335,240 Q345,255 335,282 Z" fill="#FF9B26"/>
+  <path d="M465,282 Q455,255 465,240 Q475,255 465,282 Z" fill="#FF9B26"/>
+  <path d="M368,288 Q360,264 368,250 Q376,264 368,288 Z" fill="#FFBE3D"/>
+  <path d="M432,288 Q424,264 432,250 Q440,264 432,288 Z" fill="#FFBE3D"/>
+  <path d="M400,285 Q390,255 400,238 Q410,255 400,285 Z" fill="#FFE066"/>
+  <!-- Lotus motif at base -->
+  <ellipse cx="400" cy="542" rx="45" ry="12" fill="#4C7354"/>
+</svg>

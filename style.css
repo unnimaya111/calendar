@@ -1,0 +1,1156 @@
+/* ==========================================================================
+   KERALYA | കേരള്യ — KERALA BILINGUAL CALENDAR & FESTIVAL EXPLORER
+   Palette:
+     - Background: Warm Ivory (#FBF7EE) & Cream (#F3EBD8)
+     - Primary: Deep Forest Green (#183A28 / #214D36)
+     - Secondary: Traditional Kerala Gold (#C59B38 / #A77F22)
+     - Accent: Muted Leaf Green (#4C7354 / #E9F1EA)
+     - Text: Deep Charcoal / Dark Brown (#2B2118 / #57493B)
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #FBF7EE;
+  --bg-cream: #F3EBD8;
+  --bg-card: #FFFDF8;
+  --primary-green: #183A28;
+  --primary-green-light: #24523A;
+  --leaf-green: #4C7354;
+  --leaf-soft: #E9F1EA;
+  --kerala-gold: #C59B38;
+  --kerala-gold-dark: #9B741C;
+  --kerala-gold-soft: #FBF1D4;
+  --sunday-tint: #FDF3EC;
+  --sunday-text: #8C3B2B;
+  --text-main: #2B2118;
+  --text-muted: #5C4E41;
+  --border-soft: #E3D6B8;
+  --shadow-soft: 0 6px 20px rgba(43, 33, 24, 0.06);
+  --shadow-card: 0 10px 28px rgba(24, 58, 40, 0.08);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(197, 155, 56, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(24, 58, 40, 0.05) 0%, transparent 45%);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.ml-text {
+  font-family: 'Noto Sans Malayalam', 'Nirmala UI', 'Kartika', sans-serif;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 247, 238, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--border-soft);
+  box-shadow: 0 2px 12px rgba(43, 33, 24, 0.04);
+}
+
+.nav-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--primary-green);
+  cursor: pointer;
+}
+
+.brand-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
+  border: 2px solid var(--kerala-gold);
+  display: grid;
+  place-items: center;
+  color: #FBF1D4;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--primary-green);
+  letter-spacing: 0.03em;
+}
+
+.brand-sep {
+  color: var(--kerala-gold-dark);
+  font-weight: 400;
+  margin: 0 0.2rem;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--kerala-gold-dark);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-main);
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.nav-btn:hover {
+  background: var(--bg-cream);
+  color: var(--primary-green);
+  border-color: var(--border-soft);
+}
+
+.nav-btn.active {
+  background: var(--primary-green);
+  color: #FFFDF8;
+  border-color: var(--primary-green);
+  box-shadow: 0 3px 10px rgba(24, 58, 40, 0.2);
+}
+
+.btn-pdf-nav {
+  background: linear-gradient(135deg, var(--kerala-gold), var(--kerala-gold-dark));
+  color: #FFFDF8;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(155, 116, 28, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-pdf-nav:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(155, 116, 28, 0.35);
+}
+
+/* ==========================================================================
+   PAGE CONTAINER & SECTION VIEWS
+   ========================================================================== */
+.page-wrapper {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.view-section {
+  display: none;
+}
+
+.view-section.active {
+  display: block;
+}
+
+/* ==========================================================================
+   KERALA CULTURAL BANNER
+   ========================================================================== */
+.hero-banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--kerala-gold);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.35rem;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-green);
+}
+
+.hero-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+.hero-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(251, 247, 238, 0.92) 0%,
+    rgba(251, 247, 238, 0.78) 42%,
+    rgba(24, 58, 40, 0.35) 100%
+  );
+  z-index: 2;
+}
+
+.hero-banner-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 1.5rem 2rem;
+  max-width: 680px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(24, 58, 40, 0.9);
+  color: #FBF1D4;
+  border: 1px solid var(--kerala-gold);
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 700;
+  color: var(--primary-green);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.hero-tagline {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: var(--text-main);
+  font-weight: 500;
+  margin-top: 0.35rem;
+}
+
+.hero-ml-sub {
+  font-size: 0.92rem;
+  color: var(--kerala-gold-dark);
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   COMMON CARDS & HEADERS
+   ========================================================================== */
+.card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 1.25rem;
+}
+
+.card-gold-top {
+  border-top: 4px solid var(--kerala-gold);
+}
+
+.card-green-top {
+  border-top: 4px solid var(--primary-green);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Decorative motif divider */
+.motif-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  color: var(--kerala-gold-dark);
+  font-size: 0.9rem;
+}
+
+.motif-divider::before,
+.motif-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--kerala-gold), transparent);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary-green);
+  color: #FFFDF8;
+  border: 1px solid var(--primary-green);
+  padding: 0.52rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-green-light);
+}
+
+.btn-secondary {
+  background: var(--bg-ivory);
+  color: var(--primary-green);
+  border: 1.5px solid var(--kerala-gold);
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--kerala-gold-soft);
+}
+
+/* ==========================================================================
+   QUICK SEARCH STRIP ON HOMEPAGE
+   ========================================================================== */
+.quick-search-card {
+  margin-bottom: 1.35rem;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, #FFFDF8 0%, #FBF4E4 100%);
+  border: 1.5px solid var(--kerala-gold);
+}
+
+.search-box-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 240px;
+  padding: 0.68rem 1rem;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(24, 58, 40, 0.12);
+}
+
+.suggestions-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #FFFDF8;
+  border: 1.5px solid var(--kerala-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  z-index: 50;
+  max-height: 320px;
+  overflow-y: auto;
+  display: none;
+}
+
+.suggestions-dropdown.open {
+  display: block;
+}
+
+.suggestion-item {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #EFE4CC;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  transition: background 0.15s ease;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background: var(--kerala-gold-soft);
+}
+
+/* ==========================================================================
+   MAIN HOMEPAGE GRID (PROMINENT CALENDAR LEFT/CENTER + COMPACT SIDEBAR)
+   ========================================================================== */
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(280px, 0.95fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.left-main-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.cal-bottom-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.sidebar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.featured-month-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.featured-month-media {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.featured-month-img {
+  width: 112px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--kerala-gold);
+  flex-shrink: 0;
+  background: var(--bg-cream);
+}
+
+/* ==========================================================================
+   CENTRAL MONTHLY CALENDAR
+   ========================================================================== */
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1.5px solid var(--border-soft);
+}
+
+.calendar-title-group h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  line-height: 1.1;
+}
+
+.calendar-ml-span {
+  font-size: 0.9rem;
+  color: var(--kerala-gold-dark);
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.month-select {
+  padding: 0.48rem 0.75rem;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.today-status-note {
+  display: none;
+  background: var(--kerala-gold-soft);
+  border: 1px solid var(--kerala-gold);
+  color: var(--text-main);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  margin-bottom: 0.85rem;
+}
+
+.today-status-note.visible {
+  display: block;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.weekday-header {
+  text-align: center;
+  padding: 0.55rem 0.25rem;
+  background: var(--primary-green);
+  color: #FFFDF8;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.weekday-header.sunday-head {
+  background: #7A2E21;
+  color: #FFFDF8;
+}
+
+.weekday-ml {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #F4DFA6;
+}
+
+.cal-cell {
+  min-height: 98px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: #FFFDF9;
+  padding: 0.45rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  position: relative;
+  text-align: left;
+}
+
+.cal-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(24, 58, 40, 0.1);
+  border-color: var(--leaf-green);
+}
+
+.cal-cell.empty {
+  background: rgba(243, 235, 216, 0.35);
+  border-style: dashed;
+  border-color: #E8DEC7;
+  cursor: default;
+}
+
+.cal-cell.empty:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.cal-cell.is-sunday {
+  background: var(--sunday-tint);
+}
+
+.cal-cell.is-festival {
+  background: var(--leaf-soft);
+  border-color: #9BB8A0;
+}
+
+.cal-cell.is-holiday {
+  background: var(--kerala-gold-soft);
+  border-color: var(--kerala-gold);
+}
+
+.cal-cell.is-festival.is-holiday {
+  background: linear-gradient(155deg, #FBF1D4 0%, #E9F1EA 100%);
+  border-color: var(--kerala-gold);
+}
+
+.cal-cell.selected {
+  outline: 2.5px solid var(--primary-green);
+  outline-offset: 1px;
+  box-shadow: 0 6px 16px rgba(24, 58, 40, 0.18);
+}
+
+.cell-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.eng-day-num {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.cal-cell.is-sunday .eng-day-num {
+  color: var(--sunday-text);
+}
+
+.mal-date-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary-green);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(197, 155, 56, 0.45);
+  padding: 0.08rem 0.35rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.cell-festival {
+  margin-top: 0.35rem;
+  font-size: 0.73rem;
+  line-height: 1.25;
+  color: var(--primary-green);
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cell-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+}
+
+.dot-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ind-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-festival { background: var(--leaf-green); }
+.dot-holiday { background: var(--kerala-gold-dark); }
+.dot-sunday { background: var(--sunday-text); }
+
+.today-chip {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--primary-green);
+  color: #FFFDF8;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border-soft);
+  display: inline-block;
+}
+
+.swatch-ordinary { background: #FFFDF9; }
+.swatch-sunday { background: var(--sunday-tint); border-color: #D7A89E; }
+.swatch-festival { background: var(--leaf-soft); border-color: #9BB8A0; }
+.swatch-holiday { background: var(--kerala-gold-soft); border-color: var(--kerala-gold); }
+
+/* ==========================================================================
+   SIDEBAR CARDS (SELECTED DATE, ON THIS DAY, UPCOMING)
+   ========================================================================== */
+.date-detail-box {
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF3E2 100%);
+}
+
+.detail-date-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--primary-green);
+  color: #FFFDF8;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--kerala-gold);
+  margin-bottom: 0.85rem;
+}
+
+.detail-date-hero .eng-big {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.detail-date-hero .mal-big {
+  font-size: 0.98rem;
+  color: #F4DFA6;
+  font-weight: 600;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px dashed var(--border-soft);
+  font-size: 0.88rem;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.detail-val {
+  color: var(--text-main);
+  font-weight: 600;
+  text-align: right;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-holiday {
+  background: var(--kerala-gold-soft);
+  color: var(--kerala-gold-dark);
+  border: 1px solid var(--kerala-gold);
+}
+
+.badge-festival {
+  background: var(--leaf-soft);
+  color: var(--primary-green);
+  border: 1px solid #9BB8A0;
+}
+
+.badge-ordinary {
+  background: var(--bg-cream);
+  color: var(--text-muted);
+}
+
+/* Upcoming list */
+.upcoming-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.upcoming-item {
+  border: 1px solid var(--border-soft);
+  background: #FFFDF9;
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.upcoming-item:hover {
+  border-color: var(--kerala-gold);
+  background: var(--kerala-gold-soft);
+}
+
+.upcoming-title {
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: var(--primary-green);
+}
+
+.upcoming-ml {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.upcoming-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.countdown-pill {
+  background: var(--primary-green);
+  color: #FBF1D4;
+  border: 1px solid var(--kerala-gold);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   FESTIVAL DETAIL SPOTLIGHT & EXPLORER GRID
+   ========================================================================== */
+.festival-spotlight {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.festival-artwork {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--kerala-gold);
+  box-shadow: var(--shadow-soft);
+  background: var(--bg-cream);
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.1rem;
+}
+
+.festival-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.festival-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--kerala-gold);
+  box-shadow: var(--shadow-card);
+}
+
+.festival-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1.5px solid var(--kerala-gold);
+}
+
+.festival-card-body {
+  padding: 0.95rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+  align-items: center;
+}
+
+/* ==========================================================================
+   DATE CONVERTER SECTION
+   ========================================================================== */
+.converter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.35rem;
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin-bottom: 0.35rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.58rem 0.8rem;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: var(--text-main);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-green);
+}
+
+.conversion-result {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #FBF4E4 0%, #EFF5EF 100%);
+  border: 1.5px solid var(--kerala-gold);
+}
+
+/* ==========================================================================
+   KERALA DISTRICT MAP & LOCATION EXPLORER
+   ========================================================================== */
+.locations-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 380px) 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.kerala-map-box {
+  background: linear-gradient(180deg, #FFFDF8 0%, #F5EDD8 100%);
+  border: 1.5px solid var(--kerala-gold);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  text-align: center;
+}
+
+.kerala-svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.district-shape {
+  fill: #E7EEDF;
+  stroke: #183A28;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill 0.18s ease, transform 0.15s ease;
+}
+
+.district-shape:hover {
+  fill: #D4B45E;
+}
+
+.district-shape.has-festival {
+  fill: #BFD7C2;
+}
+
+.district-shape.selected {
+  fill: #183A28;
+  stroke: #C59B38;
+  stroke-width: 2.4;
+}
+
+.district-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: #2B2118;
+  pointer-events: none;
+}
+
+.district-label.selected-label {
+  fill: #FFFDF8;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  margin-top: 2.5rem;
+  border-top: 2px solid var(--kerala-gold);
+  background: var(--primary-green);
+  color: #F4EAD2;
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.site-footer strong {
+  color: #F4DFA6;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .locations-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .festival-spotlight {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .cal-bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-month-media {
+    flex-direction: column;
+  }
+
+  .featured-month-img {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-wrapper {
+    padding: 0.85rem;
+  }
+
+  .calendar-grid {
+    gap: 0.25rem;
+  }
+
+  .cal-cell {
+    min-height: 76px;
+    padding: 0.3rem;
+  }
+
+  .eng-day-num {
+    font-size: 0.95rem;
+  }
+
+  .mal-date-badge {
+    font-size: 0.62rem;
+    padding: 0.04rem 0.22rem;
+  }
+
+  .cell-festival {
+    font-size: 0.62rem;
+  }
+
+  .weekday-header {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.15rem;
+  }
+
+  .hero-banner {
+    min-height: 175px;
+  }
+
+  .hero-banner-content {
+    padding: 1.1rem;
+  }
+}
